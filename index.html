@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ============================
+         META & SEO
+    =============================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVA Gateway — The Standard for Secure Video Data</title>
+    <meta name="description" content="EVA Gateway makes CCTV instantly safe to share. Anonymised, certified and trusted video data for analytics — where innovation and compliance move together.">
+    <meta name="keywords" content="EVA Gateway, secure video data, CCTV anonymisation, video analytics, data privacy, GDPR compliance, video certification">
+    <meta name="author" content="EVA Gateway">
+    <meta property="og:title" content="EVA Gateway — The Standard for Secure Video Data">
+    <meta property="og:description" content="Making CCTV instantly safe to share. Anonymised, certified and trusted for analytics.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="EVA Gateway — The Standard for Secure Video Data">
+    <meta name="twitter:description" content="Making CCTV instantly safe to share. Anonymised, certified and trusted for analytics.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f2b46'/><text x='16' y='22' text-anchor='middle' font-size='16' font-weight='bold' fill='%2300d4aa' font-family='system-ui'>E</text></svg>">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- ============================
+         STYLES
+    =============================== -->
+    <style>
+        /* ── CSS Custom Properties ── */
+        :root {
+            --color-bg: #0a0e17;
+            --color-bg-alt: #0f1623;
+            --color-bg-card: #141c2e;
+            --color-bg-card-hover: #1a2540;
+            --color-surface: #1b2438;
+            --color-border: rgba(255, 255, 255, 0.06);
+            --color-border-hover: rgba(0, 212, 170, 0.3);
+            --color-primary: #00d4aa;
+            --color-primary-dim: rgba(0, 212, 170, 0.15);
+            --color-primary-glow: rgba(0, 212, 170, 0.4);
+            --color-accent: #4e7cff;
+            --color-accent-dim: rgba(78, 124, 255, 0.12);
+            --color-text: #e8ecf4;
+            --color-text-secondary: #8a95b0;
+            --color-text-muted: #5a6580;
+            --color-success: #00d4aa;
+            --color-error: #ff5c72;
+            --color-warning: #ffb84d;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 40px rgba(0, 212, 170, 0.15);
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 1200px;
+            --nav-height: 72px;
+        }
+
+        /* ── Reset & Base ── */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover { color: #33e0be; }
+        a:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        img { max-width: 100%; display: block; }
+
+        ::selection {
+            background: var(--color-primary-dim);
+            color: var(--color-primary);
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-surface);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+        /* ── Utility ── */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* ── Scroll Animations ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 0.938rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-base);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        .btn-primary:hover {
+            background: #33e0be;
+            color: var(--color-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+
+        /* ── Section Shared ── */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 16px;
+        }
+
+        .section-label i {
+            font-size: 0.7rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--color-text);
+        }
+
+        .section-desc {
+            font-size: 1.065rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ============================
+           NAVIGATION
+        =============================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            z-index: 1000;
+            transition: all var(--transition-base);
+        }
+
+        .nav.scrolled {
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(20px) saturate(1.2);
+            -webkit-backdrop-filter: blur(20px) saturate(1.2);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo:hover { color: var(--color-text); }
+
+        .nav-logo-mark {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--color-primary), #00a888);
+            border-radius: var(--radius-sm);
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--color-bg);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 8px 16px;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-cta {
+            padding: 10px 24px !important;
+            background: var(--color-primary) !important;
+            color: var(--color-bg) !important;
+            font-weight: 600 !important;
+            border-radius: var(--radius-sm) !important;
+        }
+
+        .nav-cta:hover {
+            background: #33e0be !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(0, 212, 170, 0.3);
+        }
+
+        /* Mobile menu toggle */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-text);
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* ============================
+           HERO SECTION
+        =============================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-height);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.07) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(78, 124, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Subtle grid overlay */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 75%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 740px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--color-primary-dim);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            border-radius: 100px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            margin-bottom: 28px;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-badge i {
+            font-size: 0.65rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.25rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--color-primary), #66eecc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 64px;
+            padding-top: 40px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .hero-stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-value .accent {
+            color: var(--color-primary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        /* ============================
+           HOW IT WORKS
+        =============================== */
+        .how-it-works {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .how-it-works-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .how-it-works-header .section-desc {
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+
+        .step-card {
+            position: relative;
+            padding: 40px 32px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+
+        .step-card:hover {
+            border-color: var(--color-border-hover);
+            background: var(--color-bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--color-primary-dim);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 24px;
+        }
+
+        .step-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+
+        .step-card p {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ============================
+           FEATURES / CAPABILITIES
+        =============================== */
+        .features {
+            padding: 120px 0;
+            background: var(--color-bg-alt);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+
+        .features-header {
+            margin-bottom: 72px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            padding: 36px 28px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .feature-card:hover {
+            border-color: var(--color-border-hover);
+            background: var(--color-bg-card-hover);
+            transform: translateY(-3px);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .feature-icon.green {
+            background: var(--color-primary-dim);
+            color: var(--color-primary);
+        }
+
+        .feature-icon.blue {
+            background: var(--color-accent-dim);
+            color: var(--color-accent);
+        }
+
+        .feature-card h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+
+        .feature-card p {
+            font-size: 0.92rem;
+            color: var(--color-text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ============================
+           USE CASES
+        =============================== */
+        .use-cases {
+            padding: 120px 0;
+        }
+
+        .use-cases-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .use-cases-header .section-desc {
+            margin: 0 auto;
+        }
+
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .use-case-card {
+            display: flex;
+            gap: 20px;
+            padding: 32px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+
+        .use-case-card:hover {
+            border-color: var(--color-border-hover);
+            transform: translateY(-2px);
+        }
+
+        .use-case-icon {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--color-primary-dim);
+            border-radius: var(--radius-sm);
+            color: var(--color-primary);
+            font-size: 1rem;
+        }
+
+        .use-case-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+
+        .use-case-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================
+           TRUST / COMPLIANCE
+        =============================== */
+        .trust {
+            padding: 120px 0;
+            background: var(--color-bg-alt);
+            position: relative;
+        }
+
+        .trust::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+
+        .trust-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .trust-content .section-desc {
+            margin-bottom: 36px;
+        }
+
+        .trust-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .trust-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+        }
+
+        .trust-list li i {
+            color: var(--color-primary);
+            margin-top: 4px;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .trust-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .metric-card {
+            padding: 28px 24px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+
+        .metric-card:hover {
+            border-color: var(--color-border-hover);
+            transform: translateY(-2px);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* ============================
+           CTA SECTION
+        =============================== */
+        .cta-section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .cta-box {
+            position: relative;
+            padding: 72px 64px;
+            background: linear-gradient(135deg, var(--color-bg-card) 0%, rgba(0, 212, 170, 0.04) 100%);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 10%, var(--color-primary) 50%, transparent 90%);
+        }
+
+        .cta-box .section-title {
+            margin-bottom: 16px;
+        }
+
+        .cta-box .section-desc {
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ============================
+           CONTACT
+        =============================== */
+        .contact {
+            padding: 120px 0;
+            background: var(--color-bg-alt);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .contact-text {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        .contact-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-channel {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-channel-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--color-primary-dim);
+            border-radius: var(--radius-sm);
+            color: var(--color-primary);
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .contact-channel-label {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .contact-channel-value {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            letter-spacing: 0.02em;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 16px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-dim);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%235a6580'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        .form-group select option {
+            background: var(--color-bg-card);
+            color: var(--color-text);
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: var(--color-error);
+        }
+
+        .form-error {
+            font-size: 0.78rem;
+            color: var(--color-error);
+            display: none;
+        }
+
+        .form-group.error .form-error {
+            display: block;
+        }
+
+        .form-submit {
+            align-self: flex-start;
+        }
+
+        .form-success {
+            display: none;
+            padding: 16px 24px;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.25);
+            border-radius: var(--radius-sm);
+            color: var(--color-primary);
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .form-success.visible {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ============================
+           FOOTER
+        =============================== */
+        .footer {
+            padding: 64px 0 32px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand {
+            max-width: 320px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 16px;
+        }
+
+        .footer-logo:hover { color: var(--color-text); }
+
+        .footer-desc {
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            line-height: 1.65;
+        }
+
+        .footer-col h4 {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--color-text);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col a {
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-col a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 32px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-copy {
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-legal a {
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ============================
+           MOBILE RESPONSIVE
+        =============================== */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .trust-inner {
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --nav-height: 64px;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                flex-direction: column;
+                background: rgba(10, 14, 23, 0.98);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                padding: 32px 24px;
+                gap: 4px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.05rem;
+                padding: 14px 16px;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 32px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .use-cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .cta-box {
+                padding: 48px 28px;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .trust-metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================
+         NAVIGATION
+    =============================== -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo" aria-label="EVA Gateway home">
+                <span class="nav-logo-mark">E</span>
+                EVA Gateway
+            </a>
+
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" role="menubar">
+                <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
+                <li role="none"><a href="#features" role="menuitem">Features</a></li>
+                <li role="none"><a href="#use-cases" role="menuitem">Use Cases</a></li>
+                <li role="none"><a href="#trust" role="menuitem">Trust</a></li>
+                <li role="none"><a href="#contact" role="menuitem" class="nav-cta">Get in Touch</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================
+         HERO SECTION
+    =============================== -->
+    <header class="hero" role="banner">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="hero-grid"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge reveal">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    The Standard for Secure Video Data
+                </div>
+
+                <h1 class="reveal reveal-delay-1">
+                    Making CCTV instantly<br>
+                    <span class="highlight">safe to share</span>
+                </h1>
+
+                <p class="hero-desc reveal reveal-delay-2">
+                    Anonymised, certified and trusted for analytics. Demand for video analytics is growing. Data regulation is tightening. EVA Gateway ensures innovation and compliance move together.
+                </p>
+
+                <div class="hero-actions reveal reveal-delay-3">
+                    <a href="#contact" class="btn btn-primary">Request a Demo</a>
+                    <a href="#how-it-works" class="btn btn-secondary">Learn More <i class="fa-solid fa-arrow-right" style="font-size:0.8rem"></i></a>
+                </div>
+
+                <div class="hero-stats reveal reveal-delay-4">
+                    <div>
+                        <div class="hero-stat-value">100<span class="accent">%</span></div>
+                        <div class="hero-stat-label">GDPR Compliant</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-value"><span class="accent">&lt;</span>1s</div>
+                        <div class="hero-stat-label">Processing Latency</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-value">24<span class="accent">/</span>7</div>
+                        <div class="hero-stat-label">Continuous Protection</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+
+        <!-- ============================
+             HOW IT WORKS
+        =============================== -->
+        <section class="how-it-works" id="how-it-works" aria-labelledby="how-title">
+            <div class="container">
+                <div class="how-it-works-header reveal">
+                    <span class="section-label"><i class="fa-solid fa-circle"></i> Process</span>
+                    <h2 class="section-title" id="how-title">How EVA Gateway Works</h2>
+                    <p class="section-desc">Three simple steps from raw footage to compliant, analytics-ready video data.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card reveal reveal-delay-1">
+                        <div class="step-number">01</div>
+                        <h3>Ingest</h3>
+                        <p>Connect your existing CCTV infrastructure. EVA Gateway integrates seamlessly with all major camera systems and video management platforms.</p>
+                    </div>
+
+                    <div class="step-card reveal reveal-delay-2">
+                        <div class="step-number">02</div>
+                        <h3>Anonymise</h3>
+                        <p>Faces, licence plates and other personal identifiers are automatically redacted in real time — ensuring full regulatory compliance before data leaves your premises.</p>
+                    </div>
+
+                    <div class="step-card reveal reveal-delay-3">
+                        <div class="step-number">03</div>
+                        <h3>Share &amp; Analyse</h3>
+                        <p>Certified, privacy-safe video data is ready for analytics, machine learning, and third-party sharing — with a full audit trail and tamper-proof provenance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             FEATURES / CAPABILITIES
+        =============================== -->
+        <section class="features" id="features" aria-labelledby="features-title">
+            <div class="container">
+                <div class="features-header reveal">
+                    <span class="section-label"><i class="fa-solid fa-circle"></i> Capabilities</span>
+                    <h2 class="section-title" id="features-title">Built for Security, Designed for Scale</h2>
+                    <p class="section-desc">Every feature is engineered to keep video data private, compliant and valuable.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card reveal reveal-delay-1">
+                        <div class="feature-icon green"><i class="fa-solid fa-user-shield"></i></div>
+                        <h3>Real-Time Anonymisation</h3>
+                        <p>Automatic redaction of faces, bodies, and licence plates with sub-second latency. No manual review required.</p>
+                    </div>
+
+                    <div class="feature-card reveal reveal-delay-2">
+                        <div class="feature-icon blue"><i class="fa-solid fa-certificate"></i></div>
+                        <h3>Certified Output</h3>
+                        <p>Every processed frame is cryptographically signed, creating an immutable chain of custody for legal and audit purposes.</p>
+                    </div>
+
+                    <div class="feature-card reveal reveal-delay-3">
+                        <div class="feature-icon green"><i class="fa-solid fa-plug"></i></div>
+                        <h3>Universal Integration</h3>
+                        <p>Works with any IP camera, VMS or NVR. REST APIs and SDKs make it simple to embed into existing workflows.</p>
+                    </div>
+
+                    <div class="feature-card reveal reveal-delay-1">
+                        <div class="feature-icon blue"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3>Regulatory Compliance</h3>
+                        <p>Purpose-built for GDPR, CCPA, and emerging data protection frameworks. Stay ahead of regulation without slowing innovation.</p>
+                    </div>
+
+                    <div class="feature-card reveal reveal-delay-2">
+                        <div class="feature-icon green"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Analytics-Ready Data</h3>
+                        <p>Output is optimised for AI and ML pipelines — footfall counting, heatmaps, flow analysis — all from privacy-safe footage.</p>
+                    </div>
+
+                    <div class="feature-card reveal reveal-delay-3">
+                        <div class="feature-icon blue"><i class="fa-solid fa-lock"></i></div>
+                        <h3>End-to-End Encryption</h3>
+                        <p>Data is encrypted in transit and at rest. Zero-trust architecture ensures only authorised systems can access processed streams.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             USE CASES
+        =============================== -->
+        <section class="use-cases" id="use-cases" aria-labelledby="use-cases-title">
+            <div class="container">
+                <div class="use-cases-header reveal">
+                    <span class="section-label"><i class="fa-solid fa-circle"></i> Use Cases</span>
+                    <h2 class="section-title" id="use-cases-title">Trusted Across Industries</h2>
+                    <p class="section-desc">From retail to smart cities, EVA Gateway unlocks the value of video data without compromising privacy.</p>
+                </div>
+
+                <div class="use-cases-grid">
+                    <div class="use-case-card reveal reveal-delay-1">
+                        <div class="use-case-icon"><i class="fa-solid fa-store"></i></div>
+                        <div>
+                            <h3>Retail Analytics</h3>
+                            <p>Understand customer behaviour, optimise store layouts and measure campaign effectiveness — all from anonymised in-store footage.</p>
+                        </div>
+                    </div>
+
+                    <div class="use-case-card reveal reveal-delay-2">
+                        <div class="use-case-icon"><i class="fa-solid fa-city"></i></div>
+                        <div>
+                            <h3>Smart Cities</h3>
+                            <p>Enable traffic management, urban planning and public safety analytics while protecting citizen privacy at every step.</p>
+                        </div>
+                    </div>
+
+                    <div class="use-case-card reveal reveal-delay-3">
+                        <div class="use-case-icon"><i class="fa-solid fa-truck"></i></div>
+                        <div>
+                            <h3>Logistics &amp; Warehousing</h3>
+                            <p>Monitor operations, improve safety compliance and share footage with partners — without exposing employee identities.</p>
+                        </div>
+                    </div>
+
+                    <div class="use-case-card reveal reveal-delay-4">
+                        <div class="use-case-icon"><i class="fa-solid fa-building"></i></div>
+                        <div>
+                            <h3>Corporate Security</h3>
+                            <p>Share surveillance data across departments or with insurers and law enforcement, fully compliant and audit-ready from the start.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             TRUST & COMPLIANCE
+        =============================== -->
+        <section class="trust" id="trust" aria-labelledby="trust-title">
+            <div class="container">
+                <div class="trust-inner">
+                    <div class="trust-content reveal">
+                        <span class="section-label"><i class="fa-solid fa-circle"></i> Trust &amp; Compliance</span>
+                        <h2 class="section-title" id="trust-title">Built on a Foundation of Trust</h2>
+                        <p class="section-desc">
+                            Security and privacy are not afterthoughts — they are the architecture. EVA Gateway is designed to meet the highest standards of data protection and operational integrity.
+                        </p>
+
+                        <ul class="trust-list">
+                            <li><i class="fa-solid fa-check"></i> GDPR and CCPA compliant by design, not by patch</li>
+                            <li><i class="fa-solid fa-check"></i> ISO 27001 aligned information security practices</li>
+                            <li><i class="fa-solid fa-check"></i> Cryptographic provenance for every processed frame</li>
+                            <li><i class="fa-solid fa-check"></i> On-premises deployment — your data never leaves your control</li>
+                            <li><i class="fa-solid fa-check"></i> Full audit trail with tamper-evident logging</li>
+                        </ul>
+                    </div>
+
+                    <div class="trust-metrics reveal reveal-delay-2">
+                        <div class="metric-card">
+                            <div class="metric-value">99.9%</div>
+                            <div class="metric-label">Uptime SLA</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">&lt;1s</div>
+                            <div class="metric-label">Anonymisation Latency</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">0</div>
+                            <div class="metric-label">Data Breaches</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">100%</div>
+                            <div class="metric-label">Audit Pass Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             CTA SECTION
+        =============================== -->
+        <section class="cta-section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <h2 class="section-title" id="cta-title">Ready to Make Your Video Data Compliant?</h2>
+                    <p class="section-desc">
+                        See how EVA Gateway can transform your surveillance infrastructure into a privacy-first analytics platform.
+                    </p>
+                    <div class="cta-actions">
+                        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Request a Demo</a>
+                        <a href="#how-it-works" class="btn btn-secondary">Explore the Platform</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             CONTACT
+        =============================== -->
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="contact-inner">
+                    <div class="contact-info reveal">
+                        <div>
+                            <span class="section-label"><i class="fa-solid fa-circle"></i> Contact</span>
+                            <h2 class="section-title" id="contact-title">Get in Touch</h2>
+                            <p class="contact-text">
+                                Interested in learning how EVA Gateway can work for your organisation? Reach out and our team will get back to you.
+                            </p>
+                        </div>
+
+                        <div class="contact-channels">
+                            <div class="contact-channel">
+                                <div class="contact-channel-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <div class="contact-channel-label">Email</div>
+                                    <div class="contact-channel-value">contact@evagateway.com</div>
+                                </div>
+                            </div>
+                            <div class="contact-channel">
+                                <div class="contact-channel-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <div class="contact-channel-label">Headquarters</div>
+                                    <div class="contact-channel-value">Zurich, Switzerland</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form reveal reveal-delay-1" id="contactForm" novalidate aria-label="Contact form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
+                                <span class="form-error" aria-live="polite">Please enter your first name.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                                <span class="form-error" aria-live="polite">Please enter your last name.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+                            <span class="form-error" aria-live="polite">Please enter a valid email address.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" placeholder="Company name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interest">Interest</label>
+                            <select id="interest" name="interest">
+                                <option value="" disabled selected>Select a topic</option>
+                                <option value="demo">Product Demo</option>
+                                <option value="pricing">Pricing &amp; Licensing</option>
+                                <option value="integration">Integration &amp; API</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your project or requirements..." required></textarea>
+                            <span class="form-error" aria-live="polite">Please enter a message.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-submit">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+
+                        <div class="form-success" id="formSuccess" role="alert">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Thank you! Your message has been sent. We'll be in touch shortly.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================
+         FOOTER
+    =============================== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo" aria-label="EVA Gateway home">
+                        <span class="nav-logo-mark">E</span>
+                        EVA Gateway
+                    </a>
+                    <p class="footer-desc">
+                        The standard for secure video data. Making CCTV instantly safe to share — anonymised, certified and trusted for analytics.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#use-cases">Use Cases</a></li>
+                        <li><a href="#trust">Trust &amp; Compliance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/terms-of-use">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; <span id="year"></span> EVA Gateway. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/privacy-policy">Privacy Policy</a>
+                    <a href="/terms-of-use">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================
+         JAVASCRIPT
+    =============================== -->
+    <script>
+    (function () {
+        'use strict';
+
+        /* ── Year ── */
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        /* ── Scroll-reveal ── */
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        reveals.forEach(function (el) { revealObserver.observe(el); });
+
+        /* ── Nav scroll effect ── */
+        var nav = document.querySelector('.nav');
+        window.addEventListener('scroll', function () {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+
+        /* ── Mobile menu ── */
+        var toggle = document.querySelector('.nav-toggle');
+        var navLinks = document.querySelector('.nav-links');
+        var toggleIcon = toggle.querySelector('i');
+
+        toggle.addEventListener('click', function () {
+            var open = navLinks.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open);
+            toggleIcon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        });
+
+        navLinks.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                navLinks.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggleIcon.className = 'fa-solid fa-bars';
+            });
+        });
+
+        /* ── Smooth scroll for anchor links ── */
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+            anchor.addEventListener('click', function (e) {
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    var offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+                    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        /* ── Contact form validation ── */
+        var form = document.getElementById('contactForm');
+        var success = document.getElementById('formSuccess');
+
+        function validateField(input) {
+            var group = input.closest('.form-group');
+            if (!group) return true;
+
+            var valid = true;
+            if (input.hasAttribute('required') && !input.value.trim()) {
+                valid = false;
+            }
+            if (input.type === 'email' && input.value.trim()) {
+                var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRe.test(input.value.trim())) valid = false;
+            }
+
+            group.classList.toggle('error', !valid);
+            return valid;
+        }
+
+        form.querySelectorAll('input, textarea, select').forEach(function (el) {
+            el.addEventListener('blur', function () { validateField(this); });
+            el.addEventListener('input', function () {
+                if (this.closest('.form-group').classList.contains('error')) {
+                    validateField(this);
+                }
+            });
+        });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var fields = form.querySelectorAll('input[required], textarea[required]');
+            var allValid = true;
+
+            fields.forEach(function (f) {
+                if (!validateField(f)) allValid = false;
+            });
+
+            if (allValid) {
+                form.style.display = 'none';
+                success.classList.add('visible');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
